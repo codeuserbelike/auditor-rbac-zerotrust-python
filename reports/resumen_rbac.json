@@ -1,0 +1,2676 @@
+{
+  "organization": "Banco Andino Digital",
+  "standards": [
+    "NIST SP 800-207",
+    "ISO 27001 A.5.15/A.5.18",
+    "SOX ITGC"
+  ],
+  "total_identities": 350,
+  "total_findings": 159,
+  "severity_totals": {
+    "CRITICAL": 58,
+    "HIGH": 46,
+    "MEDIUM": 55
+  },
+  "category_breakdown": {
+    "Privilege Creep": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 55,
+      "total": 55
+    },
+    "SoD Toxic Combination": {
+      "CRITICAL": 24,
+      "HIGH": 8,
+      "MEDIUM": 0,
+      "total": 32
+    },
+    "Zero-Trust Auth Gap": {
+      "CRITICAL": 24,
+      "HIGH": 24,
+      "MEDIUM": 0,
+      "total": 48
+    },
+    "Zombie / Orphan Account": {
+      "CRITICAL": 10,
+      "HIGH": 14,
+      "MEDIUM": 0,
+      "total": 24
+    }
+  },
+  "department_summary": [
+    {
+      "department": "Finanzas y Contabilidad",
+      "identities": 55,
+      "avg_risk_score": 15.82,
+      "max_risk_score": 68,
+      "sod_conflicts": 8,
+      "total_findings": 29
+    },
+    {
+      "department": "Tesoreria",
+      "identities": 70,
+      "avg_risk_score": 15.23,
+      "max_risk_score": 68,
+      "sod_conflicts": 8,
+      "total_findings": 35
+    },
+    {
+      "department": "Ingenieria Plataforma",
+      "identities": 58,
+      "avg_risk_score": 14.17,
+      "max_risk_score": 68,
+      "sod_conflicts": 8,
+      "total_findings": 27
+    },
+    {
+      "department": "Seguridad IAM",
+      "identities": 74,
+      "avg_risk_score": 12.41,
+      "max_risk_score": 56,
+      "sod_conflicts": 8,
+      "total_findings": 37
+    },
+    {
+      "department": "Banca Digital",
+      "identities": 29,
+      "avg_risk_score": 9.59,
+      "max_risk_score": 42,
+      "sod_conflicts": 0,
+      "total_findings": 11
+    },
+    {
+      "department": "Operaciones Core",
+      "identities": 44,
+      "avg_risk_score": 7.73,
+      "max_risk_score": 42,
+      "sod_conflicts": 0,
+      "total_findings": 14
+    },
+    {
+      "department": "Riesgo y Cumplimiento",
+      "identities": 20,
+      "avg_risk_score": 5.4,
+      "max_risk_score": 26,
+      "sod_conflicts": 0,
+      "total_findings": 6
+    }
+  ],
+  "pre_remediation": {
+    "health_score": 71.45,
+    "grade": "C",
+    "over_privileged_pct": 31.71,
+    "avg_risk_score": 12.58,
+    "open_findings": 159
+  },
+  "post_remediation": {
+    "health_score": 100.0,
+    "grade": "A",
+    "over_privileged_pct": 0.0,
+    "avg_risk_score": 0.0,
+    "open_findings": 0
+  },
+  "risk_reduction_points": 28.55,
+  "recommended_entitlement_revocations": 359,
+  "detection_metrics": {
+    "sod": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "creep": {
+      "tp": 55,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "zombie": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "auth_gap": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "FND-0001",
+      "user_id": "USR-1010",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CORE_STATUS, READ_GL_REPORTS, READ_RISK_REPORT, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0002",
+      "user_id": "USR-1012",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0003",
+      "user_id": "USR-1014",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (225 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0004",
+      "user_id": "USR-1015",
+      "department": "Seguridad IAM",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 258 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_AUDIT_LOGS",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0005",
+      "user_id": "USR-1017",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_AUDIT_LOGS, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_AUDIT_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0006",
+      "user_id": "USR-1022",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0007",
+      "user_id": "USR-1023",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0008",
+      "user_id": "USR-1024",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_AUDIT_LOGS, READ_CUSTOMER_SUMMARY, VIEW_CI_PIPELINE, VIEW_DIRECTORY, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0009",
+      "user_id": "USR-1026",
+      "department": "Operaciones Core",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY"
+      ]
+    },
+    {
+      "finding_id": "FND-0010",
+      "user_id": "USR-1029",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: CREATE_VENDOR, READ_APP_LOGS, READ_CORE_STATUS, VIEW_CI_PIPELINE, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0011",
+      "user_id": "USR-1029",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0012",
+      "user_id": "USR-1031",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: INITIATE_WIRE, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0013",
+      "user_id": "USR-1032",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0014",
+      "user_id": "USR-1032",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (206 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0015",
+      "user_id": "USR-1037",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 247 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0016",
+      "user_id": "USR-1038",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_RISK_REPORT, REVOKE_IAM_ROLE, VIEW_DIRECTORY, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_RISK_REPORT",
+        "REVOKE_IAM_ROLE",
+        "VIEW_DIRECTORY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0017",
+      "user_id": "USR-1041",
+      "department": "Banca Digital",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0018",
+      "user_id": "USR-1042",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0019",
+      "user_id": "USR-1045",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, VIEW_CI_PIPELINE, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0020",
+      "user_id": "USR-1048",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_GL_REPORTS",
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0021",
+      "user_id": "USR-1050",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (283 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0022",
+      "user_id": "USR-1052",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_CORE_STATUS, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0023",
+      "user_id": "USR-1059",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, VIEW_DIRECTORY, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0024",
+      "user_id": "USR-1062",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0025",
+      "user_id": "USR-1062",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (281 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0026",
+      "user_id": "USR-1066",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_RISK_REPORT, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_RISK_REPORT",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0027",
+      "user_id": "USR-1068",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (217 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0028",
+      "user_id": "USR-1070",
+      "department": "Seguridad IAM",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_AUDIT_LOGS",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0029",
+      "user_id": "USR-1072",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0030",
+      "user_id": "USR-1073",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: CREATE_VENDOR, READ_APP_LOGS, READ_GL_REPORTS, READ_RISK_REPORT.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_APP_LOGS",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT"
+      ]
+    },
+    {
+      "finding_id": "FND-0031",
+      "user_id": "USR-1075",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_GL_REPORTS, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0032",
+      "user_id": "USR-1075",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0033",
+      "user_id": "USR-1077",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0034",
+      "user_id": "USR-1080",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0035",
+      "user_id": "USR-1081",
+      "department": "Ingenieria Plataforma",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 218 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE",
+        "READ_APP_LOGS",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0036",
+      "user_id": "USR-1082",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0037",
+      "user_id": "USR-1086",
+      "department": "Operaciones Core",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (231 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0038",
+      "user_id": "USR-1087",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0039",
+      "user_id": "USR-1092",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0040",
+      "user_id": "USR-1092",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (236 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0041",
+      "user_id": "USR-1094",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXECUTE_BATCH_JOB, READ_CORE_STATUS, READ_GL_REPORTS, READ_RISK_REPORT.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT"
+      ]
+    },
+    {
+      "finding_id": "FND-0042",
+      "user_id": "USR-1095",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0043",
+      "user_id": "USR-1098",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: APPROVE_PAYMENT, READ_APP_LOGS, READ_GL_REPORTS, VIEW_DIRECTORY, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT",
+        "READ_APP_LOGS",
+        "READ_GL_REPORTS",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0044",
+      "user_id": "USR-1098",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0045",
+      "user_id": "USR-1101",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: INITIATE_WIRE, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0046",
+      "user_id": "USR-1102",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0047",
+      "user_id": "USR-1103",
+      "department": "Operaciones Core",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 210 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS"
+      ]
+    },
+    {
+      "finding_id": "FND-0048",
+      "user_id": "USR-1104",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (206 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0049",
+      "user_id": "USR-1108",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_CI_PIPELINE, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0050",
+      "user_id": "USR-1112",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0051",
+      "user_id": "USR-1113",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0052",
+      "user_id": "USR-1114",
+      "department": "Tesoreria",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0053",
+      "user_id": "USR-1115",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: GRANT_IAM_ROLE, READ_APP_LOGS, READ_CORE_STATUS, READ_RISK_REPORT, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "GRANT_IAM_ROLE",
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "READ_RISK_REPORT",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0054",
+      "user_id": "USR-1121",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, VIEW_INVOICES, VIEW_LIQUIDITY, WRITE_PROD_CODE.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY",
+        "WRITE_PROD_CODE"
+      ]
+    },
+    {
+      "finding_id": "FND-0055",
+      "user_id": "USR-1121",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0056",
+      "user_id": "USR-1122",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0057",
+      "user_id": "USR-1122",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (221 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0058",
+      "user_id": "USR-1125",
+      "department": "Seguridad IAM",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 216 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_AUDIT_LOGS",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0059",
+      "user_id": "USR-1129",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CORE_STATUS, READ_RISK_REPORT, VIEW_INVOICES, WRITE_PROD_CODE.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "READ_RISK_REPORT",
+        "VIEW_INVOICES",
+        "WRITE_PROD_CODE"
+      ]
+    },
+    {
+      "finding_id": "FND-0060",
+      "user_id": "USR-1131",
+      "department": "Operaciones Core",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0061",
+      "user_id": "USR-1132",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0062",
+      "user_id": "USR-1136",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0063",
+      "user_id": "USR-1140",
+      "department": "Operaciones Core",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (348 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0064",
+      "user_id": "USR-1142",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0065",
+      "user_id": "USR-1143",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: GRANT_IAM_ROLE, READ_CUSTOMER_SUMMARY, VIEW_CI_PIPELINE, VIEW_DIRECTORY, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "GRANT_IAM_ROLE",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0066",
+      "user_id": "USR-1144",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, GRANT_IAM_ROLE, REVOKE_IAM_ROLE, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "GRANT_IAM_ROLE",
+        "REVOKE_IAM_ROLE",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0067",
+      "user_id": "USR-1144",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0068",
+      "user_id": "USR-1147",
+      "department": "Banca Digital",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 106 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0069",
+      "user_id": "USR-1149",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0070",
+      "user_id": "USR-1150",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: APPROVE_PAYMENT, READ_CORE_STATUS, READ_CUSTOMER_SUMMARY, VIEW_DIRECTORY, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_DIRECTORY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0071",
+      "user_id": "USR-1152",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0072",
+      "user_id": "USR-1152",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (269 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0073",
+      "user_id": "USR-1157",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: INITIATE_WIRE, READ_APP_LOGS, READ_CORE_STATUS, READ_RISK_REPORT, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "READ_RISK_REPORT",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0074",
+      "user_id": "USR-1158",
+      "department": "Tesoreria",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0075",
+      "user_id": "USR-1162",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0076",
+      "user_id": "USR-1164",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_CORE_STATUS, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_CI_PIPELINE.",
+      "entitlements_to_revoke": [
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0077",
+      "user_id": "USR-1167",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0078",
+      "user_id": "USR-1169",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 223 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT"
+      ]
+    },
+    {
+      "finding_id": "FND-0079",
+      "user_id": "USR-1171",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXECUTE_BATCH_JOB, READ_APP_LOGS, READ_CORE_STATUS, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0080",
+      "user_id": "USR-1172",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0081",
+      "user_id": "USR-1176",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (332 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0082",
+      "user_id": "USR-1178",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_CI_PIPELINE, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0083",
+      "user_id": "USR-1180",
+      "department": "Ingenieria Plataforma",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE",
+        "READ_APP_LOGS",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0084",
+      "user_id": "USR-1182",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0085",
+      "user_id": "USR-1182",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (243 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0086",
+      "user_id": "USR-1185",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0087",
+      "user_id": "USR-1190",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CORE_STATUS, READ_RISK_REPORT, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CORE_STATUS",
+        "READ_RISK_REPORT",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0088",
+      "user_id": "USR-1191",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 245 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT"
+      ]
+    },
+    {
+      "finding_id": "FND-0089",
+      "user_id": "USR-1192",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0090",
+      "user_id": "USR-1194",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (324 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0091",
+      "user_id": "USR-1199",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: GRANT_IAM_ROLE, READ_CORE_STATUS, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "GRANT_IAM_ROLE",
+        "READ_CORE_STATUS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0092",
+      "user_id": "USR-1202",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0093",
+      "user_id": "USR-1203",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0094",
+      "user_id": "USR-1206",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, GRANT_IAM_ROLE, READ_CUSTOMER_SUMMARY, REVOKE_IAM_ROLE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "GRANT_IAM_ROLE",
+        "READ_CUSTOMER_SUMMARY",
+        "REVOKE_IAM_ROLE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0095",
+      "user_id": "USR-1212",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0096",
+      "user_id": "USR-1212",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (212 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0097",
+      "user_id": "USR-1213",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_GL_REPORTS, RECONCILE_LEDGER, VIEW_CI_PIPELINE, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_GL_REPORTS",
+        "RECONCILE_LEDGER",
+        "VIEW_CI_PIPELINE",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0098",
+      "user_id": "USR-1220",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_AUDIT_LOGS, READ_CORE_STATUS, READ_GL_REPORTS, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS",
+        "READ_CORE_STATUS",
+        "READ_GL_REPORTS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0099",
+      "user_id": "USR-1221",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0100",
+      "user_id": "USR-1224",
+      "department": "Banca Digital",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0101",
+      "user_id": "USR-1227",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: CREATE_VENDOR, READ_CORE_STATUS, VIEW_CI_PIPELINE, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_CORE_STATUS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0102",
+      "user_id": "USR-1230",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (285 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0103",
+      "user_id": "USR-1232",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0104",
+      "user_id": "USR-1234",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, READ_RISK_REPORT, VIEW_CI_PIPELINE.",
+      "entitlements_to_revoke": [
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0105",
+      "user_id": "USR-1235",
+      "department": "Ingenieria Plataforma",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 146 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "VIEW_CI_PIPELINE",
+        "WRITE_PROD_CODE"
+      ]
+    },
+    {
+      "finding_id": "FND-0106",
+      "user_id": "USR-1236",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: APPROVE_PAYMENT, READ_APP_LOGS, VIEW_DIRECTORY, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT",
+        "READ_APP_LOGS",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0107",
+      "user_id": "USR-1236",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0108",
+      "user_id": "USR-1239",
+      "department": "Operaciones Core",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0109",
+      "user_id": "USR-1241",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0110",
+      "user_id": "USR-1242",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0111",
+      "user_id": "USR-1242",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (199 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0112",
+      "user_id": "USR-1246",
+      "department": "Banca Digital",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0113",
+      "user_id": "USR-1248",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: GRANT_IAM_ROLE, READ_CORE_STATUS, READ_RISK_REPORT, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "GRANT_IAM_ROLE",
+        "READ_CORE_STATUS",
+        "READ_RISK_REPORT",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0114",
+      "user_id": "USR-1252",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0115",
+      "user_id": "USR-1255",
+      "department": "Banca Digital",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0116",
+      "user_id": "USR-1257",
+      "department": "Tesoreria",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 155 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0117",
+      "user_id": "USR-1259",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0118",
+      "user_id": "USR-1259",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0119",
+      "user_id": "USR-1262",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0120",
+      "user_id": "USR-1266",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (253 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0121",
+      "user_id": "USR-1268",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0122",
+      "user_id": "USR-1269",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_AUDIT_LOGS, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_AUDIT_LOGS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0123",
+      "user_id": "USR-1272",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0124",
+      "user_id": "USR-1272",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (241 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0125",
+      "user_id": "USR-1275",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0126",
+      "user_id": "USR-1276",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, READ_RISK_REPORT, VIEW_CI_PIPELINE, WRITE_PROD_CODE.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "WRITE_PROD_CODE"
+      ]
+    },
+    {
+      "finding_id": "FND-0127",
+      "user_id": "USR-1279",
+      "department": "Operaciones Core",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 192 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY"
+      ]
+    },
+    {
+      "finding_id": "FND-0128",
+      "user_id": "USR-1282",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0129",
+      "user_id": "USR-1283",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_CORE_STATUS, READ_CUSTOMER_SUMMARY, READ_RISK_REPORT, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_RISK_REPORT",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0130",
+      "user_id": "USR-1284",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (359 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0131",
+      "user_id": "USR-1290",
+      "department": "Operaciones Core",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXECUTE_BATCH_JOB, READ_CORE_STATUS, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0132",
+      "user_id": "USR-1292",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0133",
+      "user_id": "USR-1293",
+      "department": "Banca Digital",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0134",
+      "user_id": "USR-1297",
+      "department": "Riesgo y Cumplimiento",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0135",
+      "user_id": "USR-1301",
+      "department": "Operaciones Core",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 229 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXECUTE_BATCH_JOB",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY"
+      ]
+    },
+    {
+      "finding_id": "FND-0136",
+      "user_id": "USR-1302",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0137",
+      "user_id": "USR-1302",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (256 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0138",
+      "user_id": "USR-1304",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: GRANT_IAM_ROLE, READ_CORE_STATUS, VIEW_CI_PIPELINE, VIEW_DIRECTORY, VIEW_INVOICES.",
+      "entitlements_to_revoke": [
+        "GRANT_IAM_ROLE",
+        "READ_CORE_STATUS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0139",
+      "user_id": "USR-1305",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: APPROVE_PAYMENT, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0140",
+      "user_id": "USR-1305",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0141",
+      "user_id": "USR-1311",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: INITIATE_WIRE, READ_APP_LOGS, READ_CUSTOMER_SUMMARY, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "INITIATE_WIRE",
+        "READ_APP_LOGS",
+        "READ_CUSTOMER_SUMMARY",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0142",
+      "user_id": "USR-1312",
+      "department": "Seguridad IAM",
+      "category": "SoD Toxic Combination",
+      "severity": "HIGH",
+      "control": "NIST-800-207-ZT03",
+      "rule_id": "SOD-004",
+      "detail": "Par toxico GRANT_IAM_ROLE + READ_AUDIT_LOGS: Auto-supervision IAM: asignar privilegios y consultar trazas de auditoria.",
+      "remediation_action": "Revocar privilegio conflictivo READ_AUDIT_LOGS y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "READ_AUDIT_LOGS"
+      ]
+    },
+    {
+      "finding_id": "FND-0143",
+      "user_id": "USR-1318",
+      "department": "Seguridad IAM",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "4/6 permisos (67%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_APP_LOGS, READ_AUDIT_LOGS, READ_CUSTOMER_SUMMARY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_APP_LOGS",
+        "READ_AUDIT_LOGS",
+        "READ_CUSTOMER_SUMMARY"
+      ]
+    },
+    {
+      "finding_id": "FND-0144",
+      "user_id": "USR-1320",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (347 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0145",
+      "user_id": "USR-1322",
+      "department": "Finanzas y Contabilidad",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-AP01",
+      "rule_id": "SOD-001",
+      "detail": "Par toxico CREATE_VENDOR + APPROVE_PAYMENT: Fraude de pagos: crear proveedor y aprobar desembolso con la misma identidad.",
+      "remediation_action": "Revocar privilegio conflictivo APPROVE_PAYMENT y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "finding_id": "FND-0146",
+      "user_id": "USR-1323",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 157 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES"
+      ]
+    },
+    {
+      "finding_id": "FND-0147",
+      "user_id": "USR-1325",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: CREATE_VENDOR, EXPORT_COMPLIANCE_CSV, READ_CORE_STATUS, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS.",
+      "entitlements_to_revoke": [
+        "CREATE_VENDOR",
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_CORE_STATUS",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS"
+      ]
+    },
+    {
+      "finding_id": "FND-0148",
+      "user_id": "USR-1328",
+      "department": "Finanzas y Contabilidad",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: EXPORT_COMPLIANCE_CSV, READ_CUSTOMER_SUMMARY, READ_GL_REPORTS, VIEW_CI_PIPELINE, VIEW_DIRECTORY.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0149",
+      "user_id": "USR-1328",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0150",
+      "user_id": "USR-1329",
+      "department": "Seguridad IAM",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0151",
+      "user_id": "USR-1332",
+      "department": "Ingenieria Plataforma",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.8.31",
+      "rule_id": "SOD-002",
+      "detail": "Par toxico WRITE_PROD_CODE + DEPLOY_PROD_RELEASE: Despliegue no segregado: escribir codigo productivo y liberarlo a produccion.",
+      "remediation_action": "Revocar privilegio conflictivo DEPLOY_PROD_RELEASE y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "finding_id": "FND-0152",
+      "user_id": "USR-1332",
+      "department": "Ingenieria Plataforma",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (196 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0153",
+      "user_id": "USR-1334",
+      "department": "Ingenieria Plataforma",
+      "category": "Zombie / Orphan Account",
+      "severity": "CRITICAL",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-001",
+      "detail": "Identidad en estado 'terminated' conserva 3 permisos activos.",
+      "remediation_action": "Desaprovisionar cuenta inmediatamente y revocar todos los permisos.",
+      "entitlements_to_revoke": [
+        "DEPLOY_PROD_RELEASE",
+        "READ_APP_LOGS",
+        "VIEW_CI_PIPELINE"
+      ]
+    },
+    {
+      "finding_id": "FND-0154",
+      "user_id": "USR-1338",
+      "department": "Finanzas y Contabilidad",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.15",
+      "rule_id": "ZT-002",
+      "detail": "Revision de accesos vencida (240 dias > 180 dias).",
+      "remediation_action": "Ejecutar recertificacion de acceso de emergencia con el propietario del sistema.",
+      "entitlements_to_revoke": []
+    },
+    {
+      "finding_id": "FND-0155",
+      "user_id": "USR-1339",
+      "department": "Ingenieria Plataforma",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/7 permisos (71%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: READ_APP_LOGS, VIEW_CI_PIPELINE, VIEW_INVOICES, VIEW_LIQUIDITY, WRITE_PROD_CODE.",
+      "entitlements_to_revoke": [
+        "READ_APP_LOGS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY",
+        "WRITE_PROD_CODE"
+      ]
+    },
+    {
+      "finding_id": "FND-0156",
+      "user_id": "USR-1342",
+      "department": "Tesoreria",
+      "category": "SoD Toxic Combination",
+      "severity": "CRITICAL",
+      "control": "SOX-ITGC-TR04",
+      "rule_id": "SOD-003",
+      "detail": "Par toxico INITIATE_WIRE + RECONCILE_LEDGER: Encubrimiento contable: iniciar transferencias y conciliar el libro mayor.",
+      "remediation_action": "Revocar privilegio conflictivo RECONCILE_LEDGER y reasignar a segundo titular.",
+      "entitlements_to_revoke": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "finding_id": "FND-0157",
+      "user_id": "USR-1345",
+      "department": "Seguridad IAM",
+      "category": "Zombie / Orphan Account",
+      "severity": "HIGH",
+      "control": "ISO-27001-A.5.18",
+      "rule_id": "ZMB-002",
+      "detail": "Cuenta inactiva por 235 dias (> 90 dias) con permisos vigentes.",
+      "remediation_action": "Suspender cuenta por inactividad y exigir recertificacion de jefatura.",
+      "entitlements_to_revoke": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_AUDIT_LOGS",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "finding_id": "FND-0158",
+      "user_id": "USR-1346",
+      "department": "Tesoreria",
+      "category": "Privilege Creep",
+      "severity": "MEDIUM",
+      "control": "NIST-800-207-LP01",
+      "rule_id": "CRP-001",
+      "detail": "5/8 permisos (62%) sin uso en los ultimos 90 dias.",
+      "remediation_action": "Aplicar minimo privilegio revocando: APPROVE_PAYMENT, READ_CORE_STATUS, VIEW_CI_PIPELINE, VIEW_INVOICES, VIEW_LIQUIDITY.",
+      "entitlements_to_revoke": [
+        "APPROVE_PAYMENT",
+        "READ_CORE_STATUS",
+        "VIEW_CI_PIPELINE",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "finding_id": "FND-0159",
+      "user_id": "USR-1347",
+      "department": "Tesoreria",
+      "category": "Zero-Trust Auth Gap",
+      "severity": "CRITICAL",
+      "control": "NIST-800-207-ZT01",
+      "rule_id": "ZT-001",
+      "detail": "Cuenta privilegiada sin autenticacion robusta (strong_auth_enabled=False).",
+      "remediation_action": "Exigir autenticacion robusta y step-up antes de restaurar acceso privilegiado.",
+      "entitlements_to_revoke": []
+    }
+  ],
+  "top_risky_identities": [
+    {
+      "user_id": "USR-1332",
+      "department": "Ingenieria Plataforma",
+      "role": "Operador Core Bancario",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "user_id": "USR-1062",
+      "department": "Tesoreria",
+      "role": "Auditor Seguridad",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "user_id": "USR-1302",
+      "department": "Tesoreria",
+      "role": "Ingeniero Backend",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "user_id": "USR-1212",
+      "department": "Ingenieria Plataforma",
+      "role": "Analista Contable",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "user_id": "USR-1242",
+      "department": "Finanzas y Contabilidad",
+      "role": "Ingeniero Banca Digital",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "user_id": "USR-1182",
+      "department": "Tesoreria",
+      "role": "Especialista Tesoreria",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "RECONCILE_LEDGER"
+      ]
+    },
+    {
+      "user_id": "USR-1092",
+      "department": "Ingenieria Plataforma",
+      "role": "Operador Core Bancario",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "DEPLOY_PROD_RELEASE"
+      ]
+    },
+    {
+      "user_id": "USR-1122",
+      "department": "Finanzas y Contabilidad",
+      "role": "Gestor Proveedores",
+      "employment_status": "active",
+      "risk_score": 68,
+      "recommended_revocations": [
+        "APPROVE_PAYMENT"
+      ]
+    },
+    {
+      "user_id": "USR-1075",
+      "department": "Finanzas y Contabilidad",
+      "role": "Analista Contable",
+      "employment_status": "active",
+      "risk_score": 56,
+      "recommended_revocations": [
+        "EXPORT_COMPLIANCE_CSV",
+        "READ_GL_REPORTS",
+        "READ_RISK_REPORT",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "user_id": "USR-1236",
+      "department": "Tesoreria",
+      "role": "Aprobador Pagos",
+      "employment_status": "active",
+      "risk_score": 56,
+      "recommended_revocations": [
+        "APPROVE_PAYMENT",
+        "READ_APP_LOGS",
+        "VIEW_DIRECTORY",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    },
+    {
+      "user_id": "USR-1144",
+      "department": "Seguridad IAM",
+      "role": "Administrador IAM",
+      "employment_status": "active",
+      "risk_score": 56,
+      "recommended_revocations": [
+        "EXPORT_COMPLIANCE_CSV",
+        "GRANT_IAM_ROLE",
+        "REVOKE_IAM_ROLE",
+        "VIEW_CI_PIPELINE",
+        "VIEW_DIRECTORY"
+      ]
+    },
+    {
+      "user_id": "USR-1305",
+      "department": "Tesoreria",
+      "role": "Aprobador Pagos",
+      "employment_status": "active",
+      "risk_score": 56,
+      "recommended_revocations": [
+        "APPROVE_PAYMENT",
+        "READ_CUSTOMER_SUMMARY",
+        "READ_GL_REPORTS",
+        "VIEW_INVOICES",
+        "VIEW_LIQUIDITY"
+      ]
+    }
+  ],
+  "ground_truth_summary": {
+    "total_identities": 350,
+    "sod_injected": 32,
+    "creep_injected": 55,
+    "zombie_injected": 24,
+    "auth_gap_injected": 48,
+    "compliant_controls": 211,
+    "break_glass_controls": 8
+  }
+}
